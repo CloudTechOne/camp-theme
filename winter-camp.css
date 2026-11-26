@@ -1,4 +1,4 @@
-/* Winter Camp Landing Page for ChabadOne - v1.0.0
+/* Winter Camp Landing Page for ChabadOne - v1.1.0
    Hosted at github.com/CloudTechOne/camp-theme, loaded via jsDelivr pinned to a commit.
    All layout lives inside the template's own wrappers (.wc-*), so ChabadOne's
    section flow can't move it. Recolor a camp by changing the variables below. */
@@ -216,9 +216,9 @@ div#chabad_head .chabad_navigator_bar ul li a, #navigation li.parent a.parent { 
 .wc-flyer-frame img { display: block; width: 100% !important; height: auto !important; min-height: 120px; border-radius: 16px; background: var(--wc-sky); }
 .wc-flyer-frame img[src*="spacer.gif"] { height: 390px !important; }
 .wc-flyer-copy { flex: 1 1 480px; min-width: 0; }
-.wc-share { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
-.wc-share-msg { display: none !important; }
-.wc-facts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+/* v1.1.0: share buttons removed (kept hidden so older pages need no HTML change) */
+.wc-share, .wc-share-msg { display: none !important; }
+.wc-facts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .wc-fact { flex: 1 1 150px; padding: 16px 18px; border-radius: 18px; background: #fff; }
 .wc-fact-label { font-size: 13px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--wc-teal); }
 .wc-fact-value { font-size: 22px; font-weight: 800; line-height: 1.2; color: var(--wc-ink); }
@@ -289,19 +289,52 @@ div#chabad_head .chabad_navigator_bar ul li a, #navigation li.parent a.parent { 
 .wc-know { flex: 1 1 250px; padding: 22px; border-radius: 22px; background: #fff; }
 .wc-row-tight { margin-top: 18px; }
 
-/* ================= REGISTER ================= */
-.wc-reg { background: linear-gradient(180deg, var(--wc-ice) 0%, var(--wc-sky) 100%); padding: 40px 0 90px; scroll-margin-top: 20px; }
-.wc-reg-grid { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
-.wc-reg-copy { flex: 1 1 320px; min-width: 0; padding-top: 20px; }
+/* ================= REGISTER =================
+   v1.1.0: two equal-height columns. Left = heading + question box (box sits at the bottom),
+   right = a bold navy registration card that fills the same height. */
+.wc-reg { background: linear-gradient(180deg, var(--wc-ice) 0%, var(--wc-sky) 100%); padding: 72px 0 90px; scroll-margin-top: 20px; }
+.wc-reg-grid { display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch; }
+.wc-reg-copy { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; padding-top: 0; }
 .wc-reg-copy .wc-kicker { color: var(--wc-teal); }
-.wc-ask { margin-top: 26px; padding: 20px 22px; border-radius: 22px; background: #fff; }
-.wc-ask-title { font-size: 20px; font-weight: 800; }
-.wc-ask-text { margin: 4px 0 14px; font-size: 16px; line-height: 1.45; color: var(--wc-muted); }
-.wc-form { flex: 1 1 520px; min-width: 0; padding: 30px; border-radius: 30px; background: #fff; box-shadow: 0 20px 44px rgba(31, 42, 92, 0.14); }
-.wc-form-title { font-size: 24px; font-weight: 800; }
-.wc-form-sub { margin-bottom: 16px; font-size: 15px; color: var(--wc-muted); }
-.wc-form-embed iframe { display: block; width: 100% !important; min-height: 900px; border: 0; }
-.wc-form-embed .wc-btn a { display: block; text-align: center; }
+.wc-ask { margin-top: auto; padding: 22px 24px; border-radius: 24px; background: #fff; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; box-shadow: 0 12px 30px rgba(31, 42, 92, 0.08); }
+.wc-reg-copy .wc-lead { margin-bottom: 26px; }
+.wc-ask-title { flex: 1 1 100%; font-size: 21px; font-weight: 800; }
+.wc-ask-text { flex: 1 1 240px; margin: 0; font-size: 16px; line-height: 1.45; color: var(--wc-muted); }
+.wc-ask .wc-btn { flex: 0 0 auto; }
+.wc-form {
+    position: relative;
+    overflow: hidden;
+    flex: 1 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 150px 36px 36px;
+    border-radius: 30px;
+    color: #fff;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 130' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23384a8c'/%3E%3Cstop offset='1' stop-color='%23384a8c' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%234a5fa6'/%3E%3Cstop offset='1' stop-color='%234a5fa6' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 130V80l60-50 50 40 70-60 60 50 50-30 80 60 60-45 60 40 50-25 60 45v25z' fill='url(%23a)'/%3E%3Cpath d='M0 130V100l90-35 80 30 100-40 90 40 80-25 90 30 70-15v45z' fill='url(%23b)'/%3E%3C/svg%3E") top 30px center / 100% 110px no-repeat,
+        linear-gradient(160deg, #141c42 0%, #1f2a5c 60%, #2c4b8f 100%);
+    box-shadow: 0 24px 50px rgba(31, 42, 92, 0.28);
+}
+.wc-form::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(3px 3px at 30px 40px, #fff 50%, transparent 51%),
+        radial-gradient(2px 2px at 120px 20px, #fff 50%, transparent 51%),
+        radial-gradient(2px 2px at 200px 90px, rgba(255,255,255,0.8) 50%, transparent 51%);
+    background-size: 240px 160px;
+    opacity: 0.6;
+    animation: wcSnow 16s linear infinite;
+}
+.wc-form > * { position: relative; z-index: 1; }
+.wc-form-title { font-size: 34px; font-weight: 800; line-height: 1.05; color: #fff; }
+.wc-form-sub { margin: 6px 0 24px; font-size: 17px; color: var(--wc-sky); }
+.wc-form-embed iframe { display: block; width: 100% !important; min-height: 900px; border: 0; border-radius: 18px; background: #fff; }
+.wc-form-embed .wc-btn a { display: block; text-align: center; font-size: 21px; padding: 17px 28px; }
 
 /* ================= FOOTER (ChabadOne) ================= */
 #BodyContainer:has(> .g960.footer),
@@ -391,7 +424,16 @@ body:not(.section_root) #RegisterSinglePage form { margin: 0 !important; padding
     .wc-slot { flex-direction: column; gap: 2px; }
     .wc-slot-time { flex-basis: auto; }
     .wc-h3 { font-size: 28px; margin-top: 40px; }
-    .wc-form { padding: 22px 16px; border-radius: 24px; }
+    .wc-form { padding: 120px 20px 24px; border-radius: 24px; background-position: top 20px center, 0 0; background-size: 100% 90px, auto; }
+    .wc-form-title { font-size: 28px; }
+    .wc-ask .wc-btn, .wc-ask .wc-btn a { width: 100%; text-align: center; }
+    .wc-reg { padding: 52px 0 60px; }
+    /* phone order: heading > register card > question box */
+    .wc-reg-grid { flex-direction: column; gap: 0; }
+    .wc-reg-copy { display: contents; }
+    .wc-reg-copy > * { order: 1; }
+    .wc-form { order: 2; flex-basis: auto; margin-bottom: 18px; }
+    .wc-ask { order: 3; margin-top: 0; }
     .clearfix.bh.mobile-only { display: none !important; }
     body:not(.section_root) .wc-hero-inner { padding: 70px 18px 32px !important; }
 }
